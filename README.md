@@ -50,7 +50,7 @@
 | Repositório | Descrição | Tags |
 |---|---|---|
 | **[amazon-connect-pos-vendas-case3](https://github.com/caiocesarti/amazon-connect-pos-vendas-case3)** | Central Omnichannel de Pós-Venda e Suporte de Eletrodomésticos (Chat Web & Voz WebRTC pt-BR) construída no Amazon Connect, Amazon Lex V2 (Camila Neur… | `Python` |
-| **[amazon-connect-service-desk-case2](https://github.com/caiocesarti/amazon-connect-service-desk-case2)** | 🎧 Central de Atendimento Omnichannel (Chat Web & Voz Neural pt-BR) para Service Desk de TI com Amazon Connect, Amazon Lex V2, AWS Lambda (Python 3.1… | `Python` |
+| **[amazon-connect-service-desk-case2](https://github.com/caiocesarti/amazon-connect-service-desk-case2)** | 🎧 Central de Atendimento Omnichannel (Chat Web & Voz Neural pt-BR) para Service Desk de TI com Amazon Connect, Amazon Lex V2, AWS Lambda (Python 3.1… | `Python` `amazon-connect` `amazon-lex` `aws-lambda` `devsecops` |
 | **[amazon-connect-guia-medico-case1](https://github.com/caiocesarti/amazon-connect-guia-medico-case1)** | Atendimento omnichannel (Voz + Chat) de Guia Médico no Amazon Connect com Amazon Lex V2 (pt-BR), AWS Lambda (Python 3.12), Amazon S3, Amazon Q in Con… | `Python` `amazon-connect` `amazon-lex` `aws` `aws-lambda` |
 
 ### Azure & IA
