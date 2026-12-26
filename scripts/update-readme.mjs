@@ -8,16 +8,10 @@ const END = "<!--REPOS:END-->";
 
 if (!USER) throw new Error("Defina GH_USER ou rode dentro do GitHub Actions.");
 
-// Ordem importa: o primeiro grupo que casar (topic ou nome) vence.
-const GROUPS = [
-  { title: "Amazon Connect & Omnichannel", topics: ["amazon-connect"], match: /^amazon-connect/i },
-  { title: "AWS", topics: ["aws"], match: /^aws-/i },
-  { title: "Azure & IA", topics: ["azure"], match: /azure/i },
-];
-const FALLBACK = "Outros";
-const HIDE_TOPIC = "hide"; // adicione o topic "hide" a um repo para escondê-lo
+const HIDE_TOPIC = "hide"; // adicione o topic "hide" a um repo para omiti-lo
 const MAX_TAGS = 5;
-const FIRST = ["aws-serverless-rag-reference"]; // sempre no topo do seu grupo, nesta ordem
+const VISIBLE = 8; // sempre visíveis; o restante entra no bloco expansível
+const FIRST = ["aws-serverless-rag-reference"]; // sempre no topo, nesta ordem
 
 const headers = {
   Accept: "application/vnd.github+json",
@@ -56,29 +50,33 @@ async function fetchPinned() {
   return json.data?.user?.pinnedItems?.nodes?.map((n) => n.name) ?? [];
 }
 
-const esc = (s = "") => s.replace(/\r?\n/g, " ").replace(/\|/g, "\\|").trim();
-const clip = (s, n = 150) => (s.length > n ? `${s.slice(0, n - 1).trimEnd()}…` : s);
+const normalize = (s = "") => s.replace(/\s+/g, " ").trim();
+const esc = (s = "") => s.replace(/\|/g, "\\|");
+const clip = (s, n = 150) => {
+  const clean = normalize(s);
+  if (!clean) return "—";
+  if (clean.length <= n) return esc(clean);
+  const cut = clean
+    .slice(0, n)
+    .replace(/\s+\S*$/, "")
+    .replace(/[,;:\-–—]+$/, "")
+    .trimEnd();
+  return `${esc(cut || clean.slice(0, n - 1).trimEnd())}…`;
+};
 
 function tags(repo) {
   const list = [repo.language, ...repo.topics.filter((t) => t !== HIDE_TOPIC)]
     .filter(Boolean)
     .filter((t, i, a) => a.findIndex((x) => x.toLowerCase() === t.toLowerCase()) === i)
     .slice(0, MAX_TAGS);
-  return list.map((t) => `\`${t}\``).join(" ");
+  return list.length ? list.map((t) => `\`${t}\``).join(" ") : "—";
 }
 
 function table(repos) {
   const rows = repos.map(
-    (r) => `| **[${r.name}](${r.html_url})** | ${esc(clip(r.description ?? ""))} | ${tags(r)} |`,
+    (r) => `| **[${r.name}](${r.html_url})** | ${clip(r.description ?? "")} | ${tags(r)} |`,
   );
-  return ["| Repositório | Descrição | Tags |", "|---|---|---|", ...rows].join("\n");
-}
-
-function groupOf(repo) {
-  const g = GROUPS.find(
-    (g) => g.topics?.some((t) => repo.topics.includes(t)) || g.match?.test(repo.name),
-  );
-  return g?.title ?? FALLBACK;
+  return ["| Projeto | Descrição | Tags |", "|---|---|---|", ...rows].join("\n");
 }
 
 const [raw, pinnedNames] = await Promise.all([fetchRepos(), fetchPinned()]);
@@ -105,21 +103,12 @@ const rank = (r) => {
 // Ordem: FIRST, depois pinados do GitHub, depois o mais recente.
 repos.sort((a, b) => rank(a) - rank(b) || new Date(b.pushed_at) - new Date(a.pushed_at));
 
-const buckets = new Map();
-for (const r of repos) {
-  const key = groupOf(r);
-  if (!buckets.has(key)) buckets.set(key, []);
-  buckets.get(key).push(r);
-}
+const top = repos.slice(0, VISIBLE);
+const rest = repos.slice(VISIBLE);
+const body = rest.length
+  ? `${table(top)}\n\n<details>\n<summary>Mais projetos (${rest.length})</summary>\n\n${table(rest)}\n\n</details>`
+  : table(top);
 
-const order = ["AWS", "Amazon Connect & Omnichannel", "Azure & IA", FALLBACK];
-const sections = [];
-for (const title of order) {
-  const list = buckets.get(title);
-  if (list?.length) sections.push(`### ${title}\n\n${table(list)}`);
-}
-
-const body = sections.join("\n\n");
 const src = readFileSync(README, "utf8");
 const re = new RegExp(`${START}[\\s\\S]*?${END}`);
 if (!re.test(src)) throw new Error("Marcadores REPOS:START/END não encontrados no README.");
@@ -127,7 +116,7 @@ if (!re.test(src)) throw new Error("Marcadores REPOS:START/END não encontrados 
 const next = src.replace(re, () => `${START}\n\n${body}\n\n${END}`);
 if (next !== src) {
   writeFileSync(README, next);
-  console.log(`README atualizado: ${repos.length} repositórios listados.`);
+  console.log(`README atualizado: ${repos.length} repositórios listados (${top.length} visíveis, ${rest.length} expansíveis).`);
 } else {
   console.log("Sem mudanças.");
 }
