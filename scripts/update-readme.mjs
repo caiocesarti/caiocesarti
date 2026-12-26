@@ -9,7 +9,7 @@ const END = "<!--REPOS:END-->";
 if (!USER) throw new Error("Defina GH_USER ou rode dentro do GitHub Actions.");
 
 const HIDE_TOPIC = "hide"; // adicione o topic "hide" a um repo para omiti-lo
-const MAX_TAGS = 5;
+const MAX_TAGS = 3;
 const VISIBLE = 8; // sempre visíveis; o restante entra no bloco expansível
 const FIRST = ["aws-serverless-rag-reference"]; // sempre no topo, nesta ordem
 
@@ -51,17 +51,16 @@ async function fetchPinned() {
 }
 
 const normalize = (s = "") => s.replace(/\s+/g, " ").trim();
-const esc = (s = "") => s.replace(/\|/g, "\\|");
 const clip = (s, n = 150) => {
   const clean = normalize(s);
-  if (!clean) return "—";
-  if (clean.length <= n) return esc(clean);
+  if (!clean) return "";
+  if (clean.length <= n) return clean;
   const cut = clean
     .slice(0, n)
     .replace(/\s+\S*$/, "")
     .replace(/[,;:\-–—]+$/, "")
     .trimEnd();
-  return `${esc(cut || clean.slice(0, n - 1).trimEnd())}…`;
+  return `${cut || clean.slice(0, n - 1).trimEnd()}…`;
 };
 
 function tags(repo) {
@@ -69,14 +68,20 @@ function tags(repo) {
     .filter(Boolean)
     .filter((t, i, a) => a.findIndex((x) => x.toLowerCase() === t.toLowerCase()) === i)
     .slice(0, MAX_TAGS);
-  return list.length ? list.map((t) => `\`${t}\``).join(" ") : "—";
+  return list.map((t) => `\`${t}\``).join(" ");
 }
 
-function table(repos) {
-  const rows = repos.map(
-    (r) => `| **[${r.name}](${r.html_url})** | ${clip(r.description ?? "")} | ${tags(r)} |`,
-  );
-  return ["| Projeto | Descrição | Tags |", "|---|---|---|", ...rows].join("\n");
+function list(repos) {
+  return repos
+    .map((r) => {
+      const desc = clip(r.description ?? "");
+      const tagLine = tags(r);
+      const head = desc
+        ? `**[${r.name}](${r.html_url})** — ${desc}`
+        : `**[${r.name}](${r.html_url})**`;
+      return tagLine ? `- ${head}<br>${tagLine}` : `- ${head}`;
+    })
+    .join("\n\n");
 }
 
 const [raw, pinnedNames] = await Promise.all([fetchRepos(), fetchPinned()]);
@@ -106,8 +111,8 @@ repos.sort((a, b) => rank(a) - rank(b) || new Date(b.pushed_at) - new Date(a.pus
 const top = repos.slice(0, VISIBLE);
 const rest = repos.slice(VISIBLE);
 const body = rest.length
-  ? `${table(top)}\n\n<details>\n<summary>Mais projetos (${rest.length})</summary>\n\n${table(rest)}\n\n</details>`
-  : table(top);
+  ? `${list(top)}\n\n<details>\n<summary>Mais projetos (${rest.length})</summary>\n\n${list(rest)}\n\n</details>`
+  : list(top);
 
 const src = readFileSync(README, "utf8");
 const re = new RegExp(`${START}[\\s\\S]*?${END}`);
