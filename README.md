@@ -46,20 +46,20 @@
 
 - **[triage-ai](https://github.com/caiocesarti/triage-ai)** — AI copilot for customer support triage with Human-in-the-Loop — AWS Serverless CDK + Amazon Bedrock architecture lab.<br>`TypeScript` `amazon-bedrock` `aws`
 
-- **[AWS-Labs](https://github.com/caiocesarti/AWS-Labs)** — Hands-on AWS labs across 7 domains (Serverless, Security/IR, Networking, Storage, Database, Compute, GenAI) with Terraform modules, Well-Architected…<br>`Python` `amazon-bedrock` `amazon-web-services`
+- **[anti-fraud-document-azure-ai](https://github.com/caiocesarti/anti-fraud-document-azure-ai)** — Secure credit card analysis powered by Azure AI Document Intelligence and Python<br>`Python`
 
-- **[azure-foundry-rag-ecommerce-chatbot-lab](https://github.com/caiocesarti/azure-foundry-rag-ecommerce-chatbot-lab)** — Lab de RAG para chatbot de suporte em e-commerce com Azure AI Foundry (Prompt Flow), Azure AI Search e grounding rígido.<br>`Python` `azure-ai` `rag`
+- **[AWS-Labs](https://github.com/caiocesarti/AWS-Labs)** — Hands-on AWS labs across 7 domains (Serverless, Security/IR, Networking, Storage, Database, Compute, GenAI) with Terraform modules, Well-Architected…<br>`Python` `amazon-bedrock` `amazon-web-services`
 
 <details>
 <summary>Mais projetos (6)</summary>
+
+- **[azure-foundry-rag-ecommerce-chatbot-lab](https://github.com/caiocesarti/azure-foundry-rag-ecommerce-chatbot-lab)** — Lab de RAG para chatbot de suporte em e-commerce com Azure AI Foundry (Prompt Flow), Azure AI Search e grounding rígido.<br>`Python` `azure-ai` `rag`
 
 - **[aws-serverless-demonstrated](https://github.com/caiocesarti/aws-serverless-demonstrated)** — Desafios práticos e arquitetura da microcredencial AWS Serverless Demonstrated. Casos práticos com AWS Lambda, API Gateway, Cognito, DynamoDB, Step…<br>`aws` `aws-lambda` `serverless`
 
 - **[aws-incident-response-demonstrated](https://github.com/caiocesarti/aws-incident-response-demonstrated)** — Registro e evidências da microcredencial AWS Incident Response Demonstrated. Resolução prática de incidentes em ambiente AWS comprometido: análise…<br>`aws` `incident-response` `security`
 
 - **[aws-application-networking-demonstrated](https://github.com/caiocesarti/aws-application-networking-demonstrated)** — AWS Application Networking Demonstrated — Exam Lab prático com 7 desafios interdependentes: CloudFront, ALB, ECS, VPC Lattice, API Gateway…<br>`aws` `networking` `vpc-lattice`
-
-- **[anti-fraud-document-azure-ai](https://github.com/caiocesarti/anti-fraud-document-azure-ai)** — Secure credit card analysis powered by Azure AI Document Intelligence and Python<br>`Python`
 
 - **[azure-ai-translator-agent](https://github.com/caiocesarti/azure-ai-translator-agent)** — Agente de tradução técnica automatizada de artigos com Azure OpenAI, LangChain e extração semântica de HTML.<br>`Python` `azure-openai` `langchain`
 
