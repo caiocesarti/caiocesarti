@@ -46,7 +46,7 @@
 
 - **[triage-ai](https://github.com/caiocesarti/triage-ai)** — AI copilot for customer support triage with Human-in-the-Loop — AWS Serverless CDK + Amazon Bedrock architecture lab.<br>`TypeScript` `amazon-bedrock` `aws`
 
-- **[anti-fraud-document-azure-ai](https://github.com/caiocesarti/anti-fraud-document-azure-ai)** — Secure credit card analysis powered by Azure AI Document Intelligence and Python<br>`Python`
+- **[anti-fraud-document-azure-ai](https://github.com/caiocesarti/anti-fraud-document-azure-ai)** — Secure credit card analysis powered by Azure AI Document Intelligence and Python<br>`Python` `anti-fraud` `azure-ai`
 
 - **[AWS-Labs](https://github.com/caiocesarti/AWS-Labs)** — Hands-on AWS labs across 7 domains (Serverless, Security/IR, Networking, Storage, Database, Compute, GenAI) with Terraform modules, Well-Architected…<br>`Python` `amazon-bedrock` `amazon-web-services`
 
